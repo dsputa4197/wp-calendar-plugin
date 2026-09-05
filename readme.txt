@@ -4,7 +4,7 @@ Tags: calendar, google calendar, events, schedule, shortcode
 Requires at least: 5.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,3 +76,15 @@ colors, and a font picker.
 1. ![The calendar widget rendered on a live site — a compact, month-grouped agenda with a date badge, event title, address, and time for each entry.](https://raw.githubusercontent.com/dsputa4197/wp-calendar-plugin/main/assets/images/calendar-view.png)
 2. ![The Settings → Calendar Schedule admin page, showing the calendar URL, heading, event noun, language, font, color, and caching options.](https://raw.githubusercontent.com/dsputa4197/wp-calendar-plugin/main/assets/images/calendar-settings.png)
 
+
+== Changelog ==
+
+= 1.3.0 =
+* Repeating events now appear on every date they occur. Previously only the
+  first occurrence of a repeating event was shown, so a weekly or monthly
+  event vanished from the schedule once its first date had passed.
+* "Refresh now" reports the real outcome — it shows how many events were
+  loaded, or an error explaining why the fetch failed, instead of always
+  reporting success.
+* All-day events now sort and group on the correct day.
+* Event times set in a different timezone from the site are read correctly.

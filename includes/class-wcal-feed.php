@@ -22,7 +22,8 @@ class WCAL_Feed {
 			return $cached;
 		}
 
-		return self::refresh( $ics_url );
+		$result = self::refresh( $ics_url );
+		return $result['events'];
 	}
 
 	/**
@@ -30,7 +31,7 @@ class WCAL_Feed {
 	 * Falls back to the last known-good copy if the request fails.
 	 *
 	 * @param string $ics_url Feed URL, or '' to use the configured default.
-	 * @return array[]
+	 * @return array{events: array[], error: string|null}
 	 */
 	public static function refresh( $ics_url = '' ) {
 		$resolved_url  = self::resolve_url( $ics_url );
@@ -38,7 +39,10 @@ class WCAL_Feed {
 		$transient_key = self::transient_key( $ics_url );
 
 		if ( '' === $resolved_url ) {
-			return get_option( $fallback_key, array() );
+			return array(
+				'events' => get_option( $fallback_key, array() ),
+				'error'  => __( 'No calendar URL is configured.', 'wp-calendar-plugin' ),
+			);
 		}
 
 		$response = wp_remote_get(
@@ -49,16 +53,32 @@ class WCAL_Feed {
 			)
 		);
 
-		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-			return get_option( $fallback_key, array() );
+		if ( is_wp_error( $response ) ) {
+			return array(
+				'events' => get_option( $fallback_key, array() ),
+				'error'  => $response->get_error_message(),
+			);
+		}
+
+		$status_code = (int) wp_remote_retrieve_response_code( $response );
+		if ( 200 !== $status_code ) {
+			return array(
+				'events' => get_option( $fallback_key, array() ),
+				/* translators: %d: HTTP status code returned by the calendar server. */
+				'error'  => sprintf( __( 'The calendar server returned HTTP %d.', 'wp-calendar-plugin' ), $status_code ),
+			);
 		}
 
 		$body = wp_remote_retrieve_body( $response );
 		if ( '' === trim( (string) $body ) ) {
-			return get_option( $fallback_key, array() );
+			return array(
+				'events' => get_option( $fallback_key, array() ),
+				'error'  => __( 'The calendar feed returned an empty response.', 'wp-calendar-plugin' ),
+			);
 		}
 
 		$events = WCAL_ICS_Parser::parse( $body );
+		$error  = null;
 
 		// Only trust and persist a fetch that actually produced events —
 		// an empty parse usually means a transient upstream hiccup, not an
@@ -67,12 +87,16 @@ class WCAL_Feed {
 			update_option( $fallback_key, $events, false );
 		} else {
 			$events = get_option( $fallback_key, array() );
+			$error  = __( 'The calendar feed had no events; kept the last known copy.', 'wp-calendar-plugin' );
 		}
 
 		$hours = max( 1, (int) get_option( 'wcal_cache_hours', 3 ) );
 		set_transient( $transient_key, $events, $hours * HOUR_IN_SECONDS );
 
-		return $events;
+		return array(
+			'events' => $events,
+			'error'  => $error,
+		);
 	}
 
 	private static function is_override( $ics_url ) {

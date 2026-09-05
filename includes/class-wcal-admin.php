@@ -130,9 +130,16 @@ class WCAL_Admin {
 		}
 		check_admin_referer( 'wcal_refresh_now' );
 
-		WCAL_Feed::refresh();
+		$result = WCAL_Feed::refresh();
 
-		wp_safe_redirect( add_query_arg( array( 'page' => self::PAGE_SLUG, 'wcal_refreshed' => '1' ), admin_url( 'options-general.php' ) ) );
+		$args = array( 'page' => self::PAGE_SLUG );
+		if ( $result['error'] ) {
+			$args['wcal_refresh_error'] = rawurlencode( $result['error'] );
+		} else {
+			$args['wcal_refreshed'] = count( $result['events'] );
+		}
+
+		wp_safe_redirect( add_query_arg( $args, admin_url( 'options-general.php' ) ) );
 		exit;
 	}
 
@@ -163,7 +170,27 @@ class WCAL_Admin {
 
 			<?php if ( isset( $_GET['wcal_refreshed'] ) ) : ?>
 				<div class="notice notice-success is-dismissible">
-					<p><?php esc_html_e( 'Calendar feed refreshed.', 'wp-calendar-plugin' ); ?></p>
+					<p>
+						<?php
+						printf(
+							/* translators: %d: number of events loaded from the calendar feed. */
+							esc_html( _n( 'Calendar feed refreshed — %d event loaded.', 'Calendar feed refreshed — %d events loaded.', (int) $_GET['wcal_refreshed'], 'wp-calendar-plugin' ) ),
+							(int) $_GET['wcal_refreshed']
+						);
+						?>
+					</p>
+				</div>
+			<?php elseif ( ! empty( $_GET['wcal_refresh_error'] ) ) : ?>
+				<div class="notice notice-error is-dismissible">
+					<p>
+						<?php
+						printf(
+							/* translators: %s: reason the calendar refresh failed. */
+							esc_html__( 'Refresh failed: %s The calendar is still showing the last saved copy.', 'wp-calendar-plugin' ),
+							esc_html( sanitize_text_field( wp_unslash( $_GET['wcal_refresh_error'] ) ) )
+						);
+						?>
+					</p>
 				</div>
 			<?php endif; ?>
 

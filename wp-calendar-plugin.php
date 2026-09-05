@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Google Calendar Schedule
  * Description: Renders an upcoming-events schedule from a public Google Calendar feed via the [calendar_schedule] shortcode.
- * Version: 1.2.1
+ * Version: 1.3.0
  * Author: Comenium Consulting
  * Author URI: https://www.comenium.info/
  * License: GPL-2.0-or-later
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WCAL_VERSION', '1.2.1' );
+define( 'WCAL_VERSION', '1.3.0' );
 define( 'WCAL_PLUGIN_FILE', __FILE__ );
 define( 'WCAL_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WCAL_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -82,6 +82,11 @@ function wcal_maybe_upgrade() {
 	}
 
 	$is_existing_install = false !== get_option( 'wcal_ics_url', false );
+
+	// A version bump can change how the feed is parsed, so the cached copy
+	// from the previous version can't be trusted — drop it and let the next
+	// page view re-fetch rather than serving stale output for hours.
+	delete_transient( WCAL_TRANSIENT_KEY );
 
 	if ( $is_existing_install ) {
 		// Sites that were already active before the second-language month
