@@ -99,8 +99,23 @@ class WCAL_Feed {
 		);
 	}
 
+	/**
+	 * Whether these cache keys belong to a genuinely different calendar.
+	 *
+	 * Compared against the configured default rather than just tested for
+	 * emptiness: a caller that resolves the default URL itself before handing
+	 * it over (as the shortcode does) is still the default calendar, and must
+	 * land on the same cache keys the settings page's "Refresh now" primes —
+	 * otherwise a manual refresh writes a cache nothing ever reads.
+	 */
 	private static function is_override( $ics_url ) {
-		return '' !== trim( (string) $ics_url );
+		$url = trim( (string) $ics_url );
+
+		if ( '' === $url ) {
+			return false;
+		}
+
+		return $url !== trim( (string) get_option( 'wcal_ics_url', '' ) );
 	}
 
 	private static function resolve_url( $ics_url ) {

@@ -4,7 +4,7 @@ Tags: calendar, google calendar, events, schedule, shortcode
 Requires at least: 5.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,12 @@ colors, and a font picker.
 
 
 == Changelog ==
+
+= 1.3.1 =
+* Fixed "Refresh now" having no visible effect. The settings page and the
+  public page were reading two separate caches, so a manual refresh updated
+  a copy the site never displayed, and new events only appeared once the
+  cache expired on its own.
 
 = 1.3.0 =
 * Repeating events now appear on every date they occur. Previously only the
