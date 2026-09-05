@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.3.1
+
+- Fixed "Refresh now" appearing to do nothing. The settings page and the
+  public page were reading two separate caches, so a manual refresh
+  updated a copy the site never displayed and new events only showed up
+  once the front end's own cache expired hours later.
+
+## 1.3.0
+
+- Repeating events now appear on every date they occur. Google publishes a
+  repeating event as a single entry with a recurrence rule, which the
+  parser never expanded — so a weekly or monthly event showed once and
+  then vanished from the schedule for good once its first date passed.
+  Handles the excluded dates, moved occurrences, and cancellations Google
+  publishes alongside the series.
+- "Refresh now" reports the real outcome — the number of events loaded, or
+  the error explaining why the fetch failed — instead of always claiming
+  success and quietly leaving the previous copy in place.
+- All-day events sort and group on the correct day; they were inheriting
+  the current time of day rather than midnight.
+- Event times published in a different timezone from the site are read in
+  that timezone instead of being assumed to be the site's own.
+
 ## 1.2.1
 
 - Added `readme.txt` (WordPress.org format), which fills out the wp-admin
