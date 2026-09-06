@@ -276,4 +276,19 @@
 	.wcal-schedule .wcal-day {
 		font-size: 12px;
 	}
+	/*
+	 * On a phone a long event name ("Los Angeles - Holy Mass (Velehrad)")
+	 * used to push the time pill onto its own second row, since .wcal-city
+	 * is a flex item that won't shrink below its content by default. Letting
+	 * the name shrink and wrap instead keeps the pill parked top-right on the
+	 * first line, so the time column stays scannable down the list.
+	 */
+	.wcal-schedule .wcal-top {
+		flex-wrap: nowrap;
+	}
+	.wcal-schedule .wcal-city {
+		flex: 1 1 auto;
+		min-width: 0;
+		overflow-wrap: break-word;
+	}
 }

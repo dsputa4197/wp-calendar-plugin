@@ -4,7 +4,7 @@ Tags: calendar, google calendar, events, schedule, shortcode
 Requires at least: 5.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -78,6 +78,10 @@ colors, and a font picker.
 
 
 == Changelog ==
+
+= 1.3.2 =
+* Mobile: a long event name no longer pushes the time onto its own second
+  row — the name wraps and the time stays right-aligned on the first line.
 
 = 1.3.1 =
 * Fixed "Refresh now" having no visible effect. The settings page and the

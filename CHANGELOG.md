@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.2
+
+- Mobile: a long event name no longer pushes the time onto its own second
+  row. The name wraps instead, keeping the time right-aligned on the first
+  line so the times read as a clean column down the list. Desktop layout is
+  unchanged.
+
 ## 1.3.1
 
 - Fixed "Refresh now" appearing to do nothing. The settings page and the
