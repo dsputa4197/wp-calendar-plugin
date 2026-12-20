@@ -33,8 +33,8 @@ subscribe in their own calendar app.
   unreachable.
 - Compact, month-grouped agenda layout with a native `<details>`/`<summary>`
   "Show more" fold — no JavaScript required.
-- De-duplicates the address line when consecutive events share the same
-  location (useful when a schedule rotates through the same few venues).
+- Shows the address on every event that has one, even when several in a row
+  share the same location.
 - Configurable accent colors, an optional second-language month label
   (e.g. "Září · September"), a configurable event noun (so "Next Event" can
   become "Next Class", "Next Meeting", etc.), and an optional heading — and

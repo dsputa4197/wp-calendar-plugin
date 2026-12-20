@@ -29,8 +29,8 @@ month-grid calendar view.
 * Compact, month-grouped layout with a "Show more" fold for anything
   beyond the first month — built with a native `<details>` element, so it
   needs no JavaScript.
-* De-duplicates the address line when consecutive events share the same
-  location.
+* Shows the address on every event that has one, even when several in a row
+  share the same location.
 * Configurable text color, accent colors, and font (a curated list of
   system/web-safe fonts — nothing extra to load).
 * Optional bilingual month labels (e.g. "Září · September") in Czech,
@@ -80,6 +80,8 @@ colors, and a font picker.
 == Changelog ==
 
 = 1.3.2 =
+* Every event now shows its address. Previously it was hidden when it
+  matched the event just above, which looked like it was missing.
 * Mobile: a long event name no longer pushes the time onto its own second
   row — the name wraps and the time stays right-aligned on the first line.
 

@@ -2,6 +2,8 @@
 
 ## 1.3.2
 
+- Every event now shows its address. Previously the address was hidden when
+  it matched the event just above, which looked like it was missing.
 - Mobile: a long event name no longer pushes the time onto its own second
   row. The name wraps instead, keeping the time right-aligned on the first
   line so the times read as a clean column down the list. Desktop layout is

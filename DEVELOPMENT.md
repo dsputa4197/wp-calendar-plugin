@@ -104,7 +104,7 @@ shape, not a database. The approach used while developing this:
    a real downloaded `.ics` fixture outside of WordPress entirely.
 2. `php -l` on every changed file before committing.
 
-If you're touching the parser or the month-grouping/dedup logic in
+If you're touching the parser or the month-grouping logic in
 `class-wcal-shortcode.php`, that stub-and-run approach is the fastest way to
 verify against real calendar data — a full `wp-env`/PHPUnit setup would be
 overkill for a plugin this size, but is a reasonable thing to add if it

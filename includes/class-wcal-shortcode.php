@@ -175,8 +175,7 @@ class WCAL_Shortcode {
 		$language     = get_option( 'wcal_month_language', 'none' );
 		$second_lang  = isset( $translations[ $language ] ) ? $translations[ $language ] : null;
 
-		$months        = array();
-		$last_location = null;
+		$months = array();
 
 		foreach ( $upcoming as $event ) {
 			$dt  = new DateTime( '@' . $event['dtstart_ts'] );
@@ -200,14 +199,6 @@ class WCAL_Shortcode {
 			}
 
 			$location = isset( $event['location'] ) ? $event['location'] : '';
-
-			// Skip repeating the address when it's the same venue as the event
-			// right before it — useful when a schedule rotates through the
-			// same handful of locations, so most rows are a repeat of an
-			// address already shown just above.
-			$display_location = ( '' !== $location && $location === $last_location ) ? '' : $location;
-			$last_location     = $location;
-
 			$summary = isset( $event['summary'] ) ? $event['summary'] : '';
 
 			$months[ $key ]['events'][] = array(
@@ -218,7 +209,7 @@ class WCAL_Shortcode {
 				 * @param array  $event   Parsed event (dtstart_ts, location, uid, ...).
 				 */
 				'summary'  => apply_filters( 'wcal_event_summary', $summary, $event ),
-				'location' => $display_location,
+				'location' => $location,
 				'dow'      => $dt->format( 'D' ),
 				'day'      => $dt->format( 'j' ),
 				'time'     => $dt->format( 'g:i A' ),
